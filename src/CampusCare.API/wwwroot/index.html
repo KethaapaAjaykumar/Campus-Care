@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusCare</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+    <div id="login">
+        <div class="l-hero">
+            <div class="logo"><i>C</i>CampusCare</div>
+            <h1>Fix campus problems,<br>faster.</h1>
+            <p>Report an issue in 30 seconds, watch it move through the team in real time, and rate the fix. Built-in SLAs make sure nothing is forgotten.</p>
+            <div class="l-feats">
+                <div><b>⏱ SLA tracking</b>Auto-escalation when deadlines slip</div>
+                <div><b>🔁 Smart assign</b>Workload-aware staff matching</div>
+                <div><b>🧬 Duplicate guard</b>Spots similar open tickets</div>
+                <div><b>📶 Wi-Fi map</b>Weak zones found automatically</div>
+            </div>
+        </div>
+        <div class="l-form">
+            <div class="lbox">
+                <h2>Welcome back 👋</h2>
+                <p class="muted" style="margin:0 0 18px">Sign in to continue</p>
+                <label>Email</label><input id="lemail" value="student01@campuscare.edu" autocomplete="username">
+                <label>Password</label><input id="lpass" type="password" value="Campus@123" autocomplete="current-password">
+                <button class="btn" style="width:100%;margin-top:20px" onclick="doLogin()">Sign in</button>
+                <p class="muted" style="margin:22px 0 4px;font-size:13px">Or jump in with a demo role (password <b>Campus@123</b>)</p>
+                <div class="roles">
+                    <button class="role" onclick="demo('student01@campuscare.edu')"><b>🎓 Student</b><span>Report &amp; track issues</span></button>
+                    <button class="role" onclick="demo('it.staff1@campuscare.edu')"><b>🛠 IT Staff</b><span>Work board</span></button>
+                    <button class="role" onclick="demo('head.it@campuscare.edu')"><b>👔 IT Head</b><span>Department view</span></button>
+                    <button class="role" onclick="demo('admin@campuscare.edu')"><b>📊 Admin</b><span>Analytics dashboard</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="hide">
+        <aside>
+            <div class="logo"><i>C</i>CampusCare</div>
+            <nav class="nav" id="nav"></nav>
+            <div class="user"><div class="av" id="uav"></div><div><b id="uname"></b><small id="urole"></small><br><a onclick="logout()" style="font-size:12px;color:#F6B27A">Sign out</a></div></div>
+        </aside>
+        <div class="shell">
+            <div class="top">
+                <div class="search"><input id="gs" placeholder="Search tickets…" autocomplete="off" oninput="gsearch(this.value)"><kbd>/</kbd><div id="gsr" class="sr hide"></div></div>
+                <div style="flex:1"></div>
+                <button class="ibtn" title="Toggle theme" onclick="toggleTheme()" id="tbtn">🌙</button>
+                <button class="ibtn" title="Notifications" onclick="toggleBell()">🔔<span class="n hide" id="bn">0</span></button>
+            </div>
+            <div id="bell" class="dd hide"></div>
+            <main id="view"></main>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tip"></div>
+    <div id="toast"></div>
+    <div id="modal" class="hide" style="position:fixed;inset:0;background:rgba(8,12,28,.6);z-index:90;display:grid;place-items:center"></div>
+    <script src="app.js"></script>
+</body>
+</html>

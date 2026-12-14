@@ -1,0 +1,25 @@
+@host = http://localhost:5080
+
+### Login (copy the token into @token)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "student01@campuscare.edu", "password": "Campus@123" }
+
+###
+@token = PASTE_TOKEN_HERE
+
+### Locations
+GET {{host}}/api/locations?building=Central Library
+Authorization: Bearer {{token}}
+
+### Create a complaint (category is auto-detected from the text when omitted)
+POST {{host}}/api/tickets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "title": "Wi-Fi not working", "description": "No connection since morning in the reading hall", "locationId": 1 }
+
+### My tickets
+GET {{host}}/api/tickets?mine=true&page=1&pageSize=10
+Authorization: Bearer {{token}}
